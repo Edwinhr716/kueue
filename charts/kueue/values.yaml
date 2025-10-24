@@ -294,5 +294,5 @@ autoKueue:
   tasLevels:
     - name: "cloud.google.com/gce-topology-block"
     - name: "cloud.google.com/gce-topology-subblock" 
-  resourceFlavorNodeSelector:
+  nodeLabel:
     cloud.google.com/gke-gpu: "true"

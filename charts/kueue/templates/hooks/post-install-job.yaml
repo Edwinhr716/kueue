@@ -27,7 +27,7 @@ data:
     metadata:
       name: "tas-flavor"
     spec:
-      {{- with .Values.autoKueue.resourceFlavorNodeSelector }}
+      {{- with .Values.autoKueue.nodeLabel }}
       nodeLabels:
       {{- toYaml . | nindent 8 }}
       {{- end }}
@@ -50,14 +50,6 @@ data:
           resources:
           - name: "nvidia.com/gpu"
             nominalQuota: 100000000
-    ---
-    apiVersion: kueue.x-k8s.io/v1beta1
-    kind: LocalQueue
-    metadata:
-      name: default
-      namespace: default
-    spec:
-      clusterQueue: {{ .Values.autoKueue.clusterQueueName | quote }}
 ---
 # 2. Service Account for the Job
 # This resource will be created in the 'kueue-system' namespace.
